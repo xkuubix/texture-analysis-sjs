@@ -72,6 +72,20 @@ def main():
         } if param_file_adc else None,
         default_mode=args.mode or "3D",
     )
+    # get setting/binCount from yml
+    bin_count = None
+    import yaml
+
+    bin_count = None
+    if param_file_3d:
+        with open(param_file_3d, "r") as f:
+            config = yaml.safe_load(f)
+            
+            if config and "setting" in config:
+                bin_count = config["setting"].get("binCount", None)
+            
+    print(f"Using bin count: {bin_count}")
+    
     results = extractor.extract(jobs)
     label_str = (
         "_".join(map(str, args.label))
