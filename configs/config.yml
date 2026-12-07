@@ -7,4 +7,4 @@ param_file_adc: 2d_params_adc.yml
 regions: null
 label: [1, 2]
 slice_selection: largest
-use_n4: False
+use_n4: True
